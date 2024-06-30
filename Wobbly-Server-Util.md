@@ -55,3 +55,41 @@ serverManager.KillAllPlayers();
 serverManager.SetGravity(-5f);
 // ...
 ```
+
+# Adding new Settings (Addon System)
+
+Creating an addon is quite simple.
+
+Addons work by creating a manager that will create and refresh the ui and handle the functions of the options.
+
+## Player Addon
+
+### Creating the Manager
+
+To create a manager, create a class that extends the BasePlayerManager class and implements the following methods:
+
+```c#
+public class Test : BasePlayerManager
+{
+    public override void ConstructManagerUI()
+    {
+        // Initialize ui here!
+    }
+
+    public override void RefreshManager()
+    {
+        // Refresh ui here!
+    }
+}
+```
+
+The BaseManager provides a [UIHelper](https://github.com/lstwo/ShadowLib/wiki/ShadowLib#ui-helper) under the field "ui".
+Use this to create your ui, or use the "Root" game object as a parent for special needs.
+
+### Initializing the Manager
+
+## Server Addon
+
+### Creating the Manager
+
+### Initializing the Manager
