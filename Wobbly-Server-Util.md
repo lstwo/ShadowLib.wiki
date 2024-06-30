@@ -74,11 +74,13 @@ public class Test : BasePlayerManager
     public override void ConstructManagerUI()
     {
         // Initialize ui here!
+        // This will get called once the ui has initialized (usually 1 second after the Plugin's Awake method)
     }
 
     public override void RefreshManager()
     {
         // Refresh ui here!
+        // This will get called every time the ui gets opened or a new player controller gets selected
     }
 }
 ```
@@ -88,8 +90,52 @@ Use this to create your ui, or use the "Root" game object as a parent for specia
 
 ### Initializing the Manager
 
+In your Plugin's Awake method, create a new instance of your manager, and add it to the WobblyServerUtil.Plugin.playerManagers list.
+
+```c#
+private void Awake()
+{
+    var testManager = new Test();
+    WobblyServerUtil.Plugin.playerManagers.Add(testManager);
+}
+```
+
 ## Server Addon
+
+Server Addons are quite similar to Player Addons just using the BaseManager instead of the BasePlayerManager
 
 ### Creating the Manager
 
+To create a manager, create a class that extends the BaseManager class and implements the following methods:
+
+```c#
+public class Test : BaseManager
+{
+    public override void ConstructManagerUI()
+    {
+        // Initialize ui here!
+        // This will get called once the ui has initialized (usually 1 second after the Plugin's Awake method)
+    }
+
+    public override void RefreshManager()
+    {
+        // Refresh ui here!
+        // This will get called every time the ui gets opened or a new player controller gets selected
+    }
+}
+```
+
+The BaseManager provides a [UIHelper](https://github.com/lstwo/ShadowLib/wiki/ShadowLib#ui-helper) under the field "ui".
+Use this to create your ui, or use the "Root" game object as a parent for special needs.
+
 ### Initializing the Manager
+
+In your Plugin's Awake method, create a new instance of your manager, and add it to the WobblyServerUtil.Plugin.serverManagers list.
+
+```c#
+private void Awake()
+{
+    var testManager = new Test();
+    WobblyServerUtil.Plugin.serverManagers.Add(testManager);
+}
+```
