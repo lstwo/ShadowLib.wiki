@@ -9,7 +9,8 @@ You can make an instance to quickly access multiple fields of the same type.
 Just make a new instance like this:
 
 ```c#
-var quickReflect = new QuickReflection(instance, bindingFlags);
+var instance = new MyClass();
+var quickReflect = new QuickReflection<MyClass>(instance, bindingFlags);
 ```
 
 from this instance you can access fields and methods quickly like this:
