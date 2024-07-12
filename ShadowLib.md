@@ -9,6 +9,7 @@ You can make an instance to quickly access multiple fields of the same type.
 Just make a new instance like this:
 
 ```c#
+var bindingFlags = BindingFlags.Instance | BindingFlags.NonPublic // binding flags for accessing private fields on an instance
 var instance = new MyClass();
 var quickReflect = new QuickReflection<MyClass>(instance, bindingFlags);
 ```
