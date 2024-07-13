@@ -5,7 +5,7 @@
 To edit values on the player, you will need to create a MainPlayerManager and set the player controller, like this:
 
 ```c#
-var playerManager = new MainPlayerManager();
+var playerManager = new WobblyServerUtil.Manager.MainPlayerManager();
 playerManager.SetPlayerController(somePlayerController);
 ```
 
