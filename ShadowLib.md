@@ -26,9 +26,9 @@ quickReflect.SetField("someField", otherValue); // Setting a fields value
 
 For accessing single fields / methods it may be easier to call the static methods like this:
 ```c#
-var privateFieldValue = QuickReflection.GetField(instance, flags, "someField"); // Getting a fields value
-var privateMethodOutput = QuickReflection.GetMethod(instance, "SomeMethod", bindingFlags, args); // Calling a method and savings its result
-QuickReflection.SetField(instance, flags, "someField", otherValue); // Setting a fields value
+var privateFieldValue = QuickReflection<MyClass>.GetField(instance, flags, "someField"); // Getting a fields value
+var privateMethodOutput = QuickReflection<MyClass>.GetMethod(instance, "SomeMethod", bindingFlags, args); // Calling a method and savings its result
+QuickReflection<MyClass>.SetField(instance, flags, "someField", otherValue); // Setting a fields value
 ```
 
 # Quick Harmony
