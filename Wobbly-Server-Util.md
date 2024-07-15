@@ -47,10 +47,10 @@ settings.enableVehicleBoost = false;
 WobblyServerUtil.Plugin.SettingsManager = settings;
 ```
 
-For the methods (Buttons) just get the MainServerManager, like this:
+For the methods just make an instance like this::
 
 ```c#
-var serverManager = WobblyServerUtil.Plugin.mainServerManager;
+var serverManager = new MainServerManager();
 serverManager.KillAllPlayers();
 serverManager.SetGravity(-5f);
 // ...
