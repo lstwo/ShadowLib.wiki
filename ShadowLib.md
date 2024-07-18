@@ -105,3 +105,63 @@ var myPlayer = PlayerUtils.GetMyPlayer(); // Gets the player controller that you
 var hostPlayer = PlayerUtils.GetHostPlayer(); // Gets the hosts player controller
 var randomPlayer = PlayerUtils.GetRandomPlayer(); // Gets a random player controller
 ```
+
+# Networking
+
+ShadowLib's Networking 'System' allows you to easily create Network Behaviors.
+
+## Creating Network Behaviors
+
+To create a Network Behavior, create a Class that extends ShadowNetworkBehavior, like so:
+
+```c#
+public class MyNetworkBehavior : ShadowNetworkBehavior
+{
+    // ...
+}
+```
+
+From there you can do Whatever you want, like you would in a regular HawkNetworkBehavior.
+For example here is a simple Behavior for sending and receiving and RPC.
+
+```c#
+public class MyNetworkBehavior : ShadowNetworkBehaviour
+{
+    private byte RPC_SEND_MESSAGE;
+
+    protected override void RegisterRPCs(HawkNetworkObject networkObject)
+    {
+        base.RegisterRPCs(networkObject);
+
+        RPC_SEND_MESSAGE = networkObject.RegisterRPC(ClientReceiveRPC);
+
+        // This method is called when the behavior is getting initialized
+    }
+
+    public void SendRPC(string message)
+    {
+        if (networkObject == null) return;
+
+        networkObject.SendRPC(RPC_SEND_MESSAGE, RPCRecievers.All, message);
+
+        // Call this method to send the rpc
+    }
+
+    private void ClientReceiveRPC(HawkNetReader reader, HawkRPCInfo info)
+    {
+        Debug.Log("RPC Message: " + reader.ReadString());
+
+        // This method is called on the client once the rpc was received
+    }
+}
+```
+
+To actually register this Behavior, add the Behavior as a Component onto any Game Object, for Example like this in the Plugins Awake Method:
+
+```c#
+gameObject.AddComponent<MyNetworkBehavior>();
+```
+
+Thats it, for more information on Network Behaviors check out the Information over [here](https://rubberbandgames.com/wobblylife/modsdkdocs/md_docs_2__network__examples.html) as it is mostly the same as the Modding SDK.
+
+If anything is different a ShadowNetworkBehavior is just a HawkNetworkBehavior, so you can look at the code for it in [dnSpy](https://github.com/dnSpyEx/dnSpy) for any further Information.
