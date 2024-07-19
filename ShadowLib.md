@@ -159,7 +159,9 @@ public class MyNetworkBehavior : ShadowNetworkBehaviour
 To actually register this Behavior, add the Behavior as a Component onto any Game Object, for Example like this in the Plugins Awake Method:
 
 ```c#
-gameObject.AddComponent<MyNetworkBehavior>();
+GameObject obj = new GameObject();
+obj.transform.parent = transform; 
+obj.AddComponent<MyBehavior>();
 ```
 
 Thats it, for more information on Network Behaviors check out the Information over [here](https://rubberbandgames.com/wobblylife/modsdkdocs/md_docs_2__network__examples.html) as it is mostly the same as the Modding SDK.
