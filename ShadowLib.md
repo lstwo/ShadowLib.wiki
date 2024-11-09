@@ -112,6 +112,11 @@ ShadowLib's Networking 'System' allows you to easily create Network Behaviors.
 
 ## Creating Network Behaviors
 
+> [!NOTE]
+> Regular network behaviours will not work once a lobby has been closed so make sure to create a new one each lobby (for example with `SceneManager.sceneLoaded`)
+> 
+> If you want this to be done automatically use [ShadowNetworkSingletons](https://github.com/lstwo/ShadowLib/wiki/ShadowLib/#shadownetworksingletons)
+
 To create a Network Behavior, create a Class that extends ShadowNetworkBehavior, like so:
 
 ```c#
@@ -156,14 +161,25 @@ public class MyNetworkBehavior : ShadowNetworkBehaviour
 }
 ```
 
-To actually register this Behavior, add the Behavior as a Component onto any Game Object, for Example like this in the Plugins Awake Method:
+To actually register this Behavior, add the Behavior as a Component onto any Game Object, for Example like this:
 
 ```c#
 GameObject obj = new GameObject();
-obj.transform.parent = transform; 
 obj.AddComponent<MyBehavior>();
 ```
 
 Thats it, for more information on Network Behaviors check out the Information over [here](https://rubberbandgames.com/wobblylife/modsdkdocs/md_docs_2__network__examples.html) as it is mostly the same as the Modding SDK.
 
 If anything is different a ShadowNetworkBehavior is just a HawkNetworkBehavior, so you can look at the code for it in [dnSpy](https://github.com/dnSpyEx/dnSpy) for any further Information.
+
+## ShadowNetworkSingletons
+
+`ShadowNetworkSingleton`s work the same way as regular `ShadowNetworkBehaviour`s except they automatically get created for each lobby. This is the recommended way for most things.
+
+To utilize this just change your class like this:
+
+```c#
+public class MyNetworkBehavior : ShadowNetworkSingleton
+```
+
+Thats all you need to change from a regular `ShadowNetworkBehaviour`
