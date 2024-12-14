@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> This mod is now obsolete due to [lstwoMODS](https://github.com/lstwo/lstwoMODS). You can still use this as its fully compatible.
+
 # Editing values
 
 ## Player
