@@ -1,3 +1,6 @@
+> [!NOTE]
+> This mods is kinda broken and should be avoided.
+
 # Creating a tag
 
 Creating a tag is really simple. All you need to do is make an instance of the PlayerTag class.
